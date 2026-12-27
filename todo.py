@@ -21,6 +21,14 @@ def save(tasks):
 
 # --- feature commands go below this line ---
 
+def cmd_view(args):
+    for i, t in enumerate(load(), 1):
+        print(f"{i}. [{'x' if t['done'] else ' '}] {t['title']}")
+
+
+COMMANDS["view"] = cmd_view
+
+
 
 def main(argv):
     if len(argv) < 2 or argv[1] not in COMMANDS:
