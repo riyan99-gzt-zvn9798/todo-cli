@@ -23,7 +23,10 @@ def save(tasks):
 
 def cmd_add(args):
     tasks = load()
-    title = " ".join(args)
+    title = " ".join(args).strip()
+    if not title:
+        print("usage: todo.py add <title>")
+        return 1
     tasks.append({"title": title, "done": False})
     save(tasks)
     print("Added:", title)
