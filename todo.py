@@ -21,6 +21,14 @@ def save(tasks):
 
 # --- feature commands go below this line ---
 
+def cmd_delete(args):
+    tasks = load()
+    removed = tasks.pop(int(args[0]) - 1)
+    save(tasks)
+    print("Deleted:", removed["title"])
+
+
+COMMANDS["delete"] = cmd_delete
 def cmd_view(args):
     for i, t in enumerate(load(), 1):
         print(f"{i}. [{'x' if t['done'] else ' '}] {t['title']}")
