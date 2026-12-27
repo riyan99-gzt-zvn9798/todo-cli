@@ -30,7 +30,7 @@ def cmd_delete(args):
 
 COMMANDS["delete"] = cmd_delete
 def cmd_view(args):
-    for i, t in enumerate(load()):
+    for i, t in enumerate(load(), 1):
         print(f"{i}. [{'x' if t['done'] else ' '}] {t['title']}")
 
 
