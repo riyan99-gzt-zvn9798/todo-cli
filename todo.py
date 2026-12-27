@@ -29,6 +29,24 @@ def cmd_delete(args):
 
 
 COMMANDS["delete"] = cmd_delete
+def cmd_view(args):
+    for i, t in enumerate(load(), 1):
+        print(f"{i}. [{'x' if t['done'] else ' '}] {t['title']}")
+
+
+COMMANDS["view"] = cmd_view
+def cmd_add(args):
+    tasks = load()
+    title = " ".join(args).strip()
+    if not title:
+        print("usage: todo.py add <title>")
+        return 1
+    tasks.append({"title": title, "done": False})
+    save(tasks)
+    print("Added:", title)
+
+
+COMMANDS["add"] = cmd_add
 
 
 
