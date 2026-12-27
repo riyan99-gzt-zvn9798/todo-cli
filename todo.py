@@ -21,6 +21,16 @@ def save(tasks):
 
 # --- feature commands go below this line ---
 
+def cmd_delete(args):
+    tasks = load()
+    removed = tasks.pop(int(args[0]) - 1)
+    save(tasks)
+    print("Deleted:", removed["title"])
+
+
+COMMANDS["delete"] = cmd_delete
+
+
 
 def main(argv):
     if len(argv) < 2 or argv[1] not in COMMANDS:
