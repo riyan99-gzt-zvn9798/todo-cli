@@ -21,6 +21,20 @@ def save(tasks):
 
 # --- feature commands go below this line ---
 
+def cmd_add(args):
+    tasks = load()
+    title = " ".join(args).strip()
+    if not title:
+        print("usage: todo.py add <title>")
+        return 1
+    tasks.append({"title": title, "done": False})
+    save(tasks)
+    print("Added:", title)
+
+
+COMMANDS["add"] = cmd_add
+
+
 
 def main(argv):
     if len(argv) < 2 or argv[1] not in COMMANDS:
