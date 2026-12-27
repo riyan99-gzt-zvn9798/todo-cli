@@ -27,6 +27,18 @@ def cmd_view(args):
 
 
 COMMANDS["view"] = cmd_view
+def cmd_add(args):
+    tasks = load()
+    title = " ".join(args).strip()
+    if not title:
+        print("usage: todo.py add <title>")
+        return 1
+    tasks.append({"title": title, "done": False})
+    save(tasks)
+    print("Added:", title)
+
+
+COMMANDS["add"] = cmd_add
 
 
 
